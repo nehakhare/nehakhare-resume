@@ -1,7 +1,6 @@
 import "./globals.css";
 import ThemeToggle from "./ThemeToggle";
-
-const siteUrl = "https://www.nehakhare.com";
+import { siteUrl } from "@/lib/site";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),

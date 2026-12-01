@@ -1,0 +1,15 @@
+# Dependabot opens pull requests when packages have updates.
+# Security fixes are raised as soon as they are published; routine
+# minor/patch updates are bundled into one weekly pull request.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"

@@ -87,10 +87,6 @@ body {
 .hero-tagline { color: var(--muted); font-size: 15.5px; margin: 18px auto 0; max-width: 500px; }
 .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
 .hero-cta .btn { margin-top: 0; padding: 11px 26px; font-size: 15px; }
-.hero-links { margin-top: 22px; font-size: 14px; }
-.hero-links a { color: var(--accent); text-decoration: none; }
-.hero-links a:hover { text-decoration: underline; }
-.hero-links .dot { color: var(--muted); margin: 0 10px; }
 
 .page {
   max-width: 850px;
@@ -100,21 +96,24 @@ body {
   box-shadow: var(--shadow);
   border-radius: 6px;
 }
-header { text-align: center; margin-bottom: 8px; }
-header .headshot {
+/* Résumé (everything here is scoped to .page so it can't leak into other pages) */
+.page header { text-align: center; margin-bottom: 8px; }
+.page .headshot {
   width: 116px; height: 116px; border-radius: 50%; object-fit: cover;
   margin: 0 auto 10px; display: block; border: 3px solid var(--rule);
 }
-header h1 { margin: 0; font-size: 30px; letter-spacing: 0.5px; }
-header .title {
+.page header h1 { margin: 0; font-size: 30px; letter-spacing: 0.5px; }
+.page header .title {
   color: var(--accent); font-weight: 600; font-size: 16px; margin-top: 2px;
   text-transform: uppercase; letter-spacing: 1.5px;
 }
 .contact { text-align: center; color: var(--muted); font-size: 13.5px; margin: 8px 0 4px; }
 .contact a { color: var(--accent); text-decoration: none; }
 .contact a:hover { text-decoration: underline; }
-section { margin-top: 26px; }
-h2 {
+.resume-actions { text-align: center; }
+.resume-actions .btn { font-size: 13px; padding: 7px 16px; }
+.page section { margin-top: 26px; }
+.page h2 {
   font-size: 14px; text-transform: uppercase; letter-spacing: 2px; color: var(--accent);
   border-bottom: 2px solid var(--rule); padding-bottom: 5px; margin: 0 0 12px;
 }
@@ -125,8 +124,8 @@ h2 {
 .job-head .company { color: var(--muted); font-weight: 600; }
 .job-head .dates { color: var(--muted); font-size: 13px; white-space: nowrap; }
 .job-head .loc, .loc { color: var(--muted); font-size: 13px; font-style: italic; }
-ul { margin: 8px 0 0; padding-left: 20px; }
-li { margin-bottom: 5px; }
+.page ul { margin: 8px 0 0; padding-left: 20px; }
+.page li { margin-bottom: 5px; }
 .subgroup { font-weight: 600; }
 .skills-grid { display: grid; grid-template-columns: 160px 1fr; row-gap: 8px; column-gap: 12px; }
 .skills-grid .k { font-weight: 700; color: var(--ink-soft); }
@@ -253,8 +252,17 @@ li { margin-bottom: 5px; }
 .signin-box { text-align: center; padding: 40px 20px; }
 .signin-box p { color: var(--muted); }
 
+a:focus-visible, button:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
 @media print {
-  .topbar { display: none; }
+  /* Always print in the light palette, even if the site is in dark mode. */
+  :root, [data-theme="dark"] {
+    --ink: #1a1a1a; --ink-soft: #333333; --muted: #565656; --accent: #0a5ad6;
+    --rule: #d9d9d9; --bg: #ffffff; --page-bg: #ffffff;
+  }
+  .topbar, .no-print { display: none; }
   body { background: #fff; color: #1a1a1a; font-size: 12.5px; }
   .page { box-shadow: none; margin: 0; max-width: none; padding: 24px 28px; border-radius: 0; }
 }
@@ -267,8 +275,8 @@ li { margin-bottom: 5px; }
   .hero-name { font-size: 28px; }
   .hero-avatar { width: 108px; height: 108px; }
   .hero-cta .btn { width: 100%; }
-  header .headshot { width: 96px; height: 96px; }
-  header h1 { font-size: 25px; }
+  .page .headshot { width: 96px; height: 96px; }
+  .page header h1 { font-size: 25px; }
   .job-head, .edu-head { flex-direction: column; gap: 2px; }
   .job-head .dates, .edu-head .dates { white-space: normal; }
   .skills-grid { grid-template-columns: 1fr; row-gap: 2px; }
